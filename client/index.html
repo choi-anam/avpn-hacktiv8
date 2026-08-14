@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IT Self-Service & Help Desk AI Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="light-theme">
+  <div class="main-wrapper">
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+      <div class="nav-container">
+        <div class="nav-brand">
+          <div class="brand-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>IT Portal</h1>
+            <span>Help Desk & Self-Service</span>
+          </div>
+        </div>
+
+        <div class="nav-status">
+          <span class="status-indicator online"></span>
+          <span class="status-label">Semua Layanan Normal</span>
+        </div>
+
+        <div class="nav-actions">
+          <a href="#kb-section" class="nav-link active">Pusat Solusi</a>
+          <a href="#system-status" class="nav-link">Status Sistem</a>
+          <a href="#contact-it" class="nav-link">Kontak IT</a>
+          <button id="open-ai-bubble-btn" class="nav-btn-ai">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Tanya AI
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN LANDING PAGE CONTENT -->
+    <main class="landing-content">
+      <!-- HERO BANNER SECTION -->
+      <section class="hero-section">
+        <div class="hero-container">
+          <div class="hero-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Pusat Bantuan Self-Service &amp; AI</span>
+          </div>
+          <h1 class="hero-title">Solusi Cepat Kendala IT Perusahaan</h1>
+          <p class="hero-subtitle">Temukan panduan langkah demi langkah untuk masalah jaringan, komputer, printer, atau akun secara mandiri, atau konsultasikan dengan Asisten AI Help Desk.</p>
+
+          <!-- Interactive Search Box -->
+          <div class="search-wrapper">
+            <div class="search-box">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="kb-search" placeholder="Cari masalah (contoh: VPN, Printer, Password, PC Lemot)..." autocomplete="off" />
+              <button id="clear-search-btn" class="clear-search-btn hidden" title="Hapus pencarian">&times;</button>
+              <span class="search-shortcut">Ctrl + K</span>
+            </div>
+
+            <!-- Quick Search Tag Chips -->
+            <div class="quick-tags">
+              <span class="tags-label">Pencarian Populer:</span>
+              <button class="chip-tag" data-tag="vpn">#VPN Kantor</button>
+              <button class="chip-tag" data-tag="password">#Lupa Password</button>
+              <button class="chip-tag" data-tag="printer">#Printer Offline</button>
+              <button class="chip-tag" data-tag="lemot">#PC Lemot</button>
+              <button class="chip-tag" data-tag="wifi">#Wi-Fi</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SYSTEM STATUS HEALTH BAR SECTION -->
+      <section id="system-status" class="system-status-section">
+        <div class="section-container">
+          <div class="status-bar-grid">
+            <div class="status-card">
+              <div class="status-icon success">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+              </div>
+              <div class="status-info">
+                <span class="status-name">Jaringan VPN Kantor</span>
+                <span class="status-state normal">🟢 Operational</span>
+              </div>
+            </div>
+
+            <div class="status-card">
+              <div class="status-icon success">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="status-info">
+                <span class="status-name">Email &amp; Office 365</span>
+                <span class="status-state normal">🟢 Operational</span>
+              </div>
+            </div>
+
+            <div class="status-card">
+              <div class="status-icon success">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" x2="12.01" y1="20" y2="20"/></svg>
+              </div>
+              <div class="status-info">
+                <span class="status-name">Wi-Fi Gedung</span>
+                <span class="status-state normal">🟢 Operational</span>
+              </div>
+            </div>
+
+            <div class="status-card">
+              <div class="status-icon success">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <div class="status-info">
+                <span class="status-name">Server Portal &amp; Data</span>
+                <span class="status-state normal">🟢 Operational</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KNOWLEDGE BASE & PROBLEM CARDS SECTION -->
+      <section id="kb-section" class="kb-section">
+        <div class="section-container">
+          <!-- Section Header & Filter Pills -->
+          <div class="section-header-wrap">
+            <div class="header-text">
+              <h2>Panduan Solusi Masalah Umum</h2>
+              <p>Pilih kategori atau gunakan pencarian untuk menemukan panduan troubleshooting mandiri.</p>
+            </div>
+            <span class="badge-count" id="guide-count">4 Masalah Ditemukan</span>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="category-tabs" id="category-tabs">
+            <button class="tab-btn active" data-category="all">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              Semua Masalah
+            </button>
+            <button class="tab-btn" data-category="jaringan">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Jaringan &amp; Keamanan
+            </button>
+            <button class="tab-btn" data-category="sistem">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Sistem &amp; Perangkat
+            </button>
+            <button class="tab-btn" data-category="hardware">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Hardware &amp; Printer
+            </button>
+            <button class="tab-btn" data-category="akun">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Akun &amp; Akses
+            </button>
+          </div>
+
+          <!-- CARDS GRID -->
+          <div class="cards-grid" id="cards-grid">
+            <!-- CARD 1: VPN -->
+            <article class="problem-card" data-category="jaringan" data-tags="vpn jaringan network koneksi internet forticlient cisco remote">
+              <div class="card-image-wrapper">
+                <img src="assets/vpn.jpg" alt="VPN Troubleshooting" loading="lazy" />
+                <span class="card-category">Jaringan &amp; Keamanan</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="meta-item">⏱️ Est. 3 Menit</span>
+                  <span class="meta-item difficulty-easy">Mudah</span>
+                </div>
+                <h3 class="card-title">VPN Kantor Tidak Bisa Terhubung</h3>
+                <p class="card-desc">Kendala koneksi ke jaringan privat perusahaan saat WFH atau bekerja di luar lokasi kantor.</p>
+                
+                <!-- Expandable Accordion Steps -->
+                <div class="accordion-item">
+                  <button class="accordion-trigger">
+                    <span>Langkah Penyelesaian Mandiri</span>
+                    <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="accordion-content">
+                    <ol class="steps-list">
+                      <li>Pastikan koneksi internet lokal (Wi-Fi/Ethernet) sudah aktif &amp; dapat mengakses web luar.</li>
+                      <li>Periksa kembali <strong>Username</strong> dan <strong>Password</strong> domain kantor Anda.</li>
+                      <li>Diskonfigurasi &amp; <em>Re-connect</em> pada aplikasi VPN (FortiClient/Cisco AnyConnect).</li>
+                      <li>Restart laptop jika aplikasi VPN tetap <em>hanging</em> atau mengalami error <em>timeout</em>.</li>
+                    </ol>
+                  </div>
+                </div>
+
+                <div class="card-actions">
+                  <button class="btn-ask-ai-bubble" data-prompt="Saya mengalami kendala VPN kantor tidak bisa connect setelah mencoba langkah dasar. Mohon bantuan panduan lanjutan.">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Tanya AI Soal Masalah Ini
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 2: PC Performance -->
+            <article class="problem-card" data-category="sistem" data-tags="pc laptop lemot hang lambat ram cpu memory task manager temp">
+              <div class="card-image-wrapper">
+                <img src="assets/pc.jpg" alt="PC Performance Troubleshooting" loading="lazy" />
+                <span class="card-category">Sistem &amp; Perangkat</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="meta-item">⏱️ Est. 5 Menit</span>
+                  <span class="meta-item difficulty-medium">Sedang</span>
+                </div>
+                <h3 class="card-title">Komputer / Laptop Lambat &amp; Sering Hang</h3>
+                <p class="card-desc">Performa perangkat menurun, aplikasi macet, atau respon komputer sangat lambat saat bekerja.</p>
+                
+                <!-- Expandable Accordion Steps -->
+                <div class="accordion-item">
+                  <button class="accordion-trigger">
+                    <span>Langkah Penyelesaian Mandiri</span>
+                    <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="accordion-content">
+                    <ol class="steps-list">
+                      <li>Buka <strong>Task Manager</strong> (<code>Ctrl + Shift + Esc</code>) lalu cek aplikasi pemakan RAM/CPU tertinggi.</li>
+                      <li>Tutup tab browser yang tidak dipakai dan aplikasi latar belakang berlebih.</li>
+                      <li>Hapus file temporary: Tekan <code>Win + R</code>, ketik <code>%temp%</code>, lalu hapus seluruh isi foldernya.</li>
+                      <li>Restart perangkat secara berkala untuk membersihkan memori cache sistem.</li>
+                    </ol>
+                  </div>
+                </div>
+
+                <div class="card-actions">
+                  <button class="btn-ask-ai-bubble" data-prompt="Laptop kantor saya sangat lambat dan RAM penuh. Bagaimana cara troubleshooting mendalam?">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Tanya AI Soal Masalah Ini
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 3: Printer -->
+            <article class="problem-card" data-category="hardware" data-tags="printer cetak offline paper jam tinta cetakan spooler jaringan">
+              <div class="card-image-wrapper">
+                <img src="assets/printer.jpg" alt="Printer Troubleshooting" loading="lazy" />
+                <span class="card-category">Hardware Kantor</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="meta-item">⏱️ Est. 4 Menit</span>
+                  <span class="meta-item difficulty-easy">Mudah</span>
+                </div>
+                <h3 class="card-title">Printer Kantor Offline / Tidak Merespons</h3>
+                <p class="card-desc">Dokumen tidak terdeteksi saat dicetak atau status printer menunjukkan 'Offline'.</p>
+                
+                <!-- Expandable Accordion Steps -->
+                <div class="accordion-item">
+                  <button class="accordion-trigger">
+                    <span>Langkah Penyelesaian Mandiri</span>
+                    <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="accordion-content">
+                    <ol class="steps-list">
+                      <li>Pastikan kabel daya dan kabel jaringan LAN/USB printer terpasang kencang.</li>
+                      <li>Buka <em>Devices and Printers</em>, klik kanan printer &amp; hilangkan centang <strong>Use Printer Offline</strong>.</li>
+                      <li>Restart layanan print: <code>Win + R</code> &rarr; ketik <code>services.msc</code> &rarr; klik kanan <strong>Print Spooler</strong> &rarr; Restart.</li>
+                      <li>Pastikan tidak ada kertas tersangkut (<em>paper jam</em>) dan kapasitas tinta/toner masih ada.</li>
+                    </ol>
+                  </div>
+                </div>
+
+                <div class="card-actions">
+                  <button class="btn-ask-ai-bubble" data-prompt="Printer jaringan kantor statusnya offline padahal kabel sudah terpasang. Bagaimana cara memperbaikinya?">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Tanya AI Soal Masalah Ini
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 4: Password & Access -->
+            <article class="problem-card" data-category="akun" data-tags="password akun reset lupa email sspr lockout terblokir active directory">
+              <div class="card-image-wrapper">
+                <img src="assets/password.jpg" alt="Password Reset Troubleshooting" loading="lazy" />
+                <span class="card-category">Akun &amp; Akses</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="meta-item">⏱️ Est. 2 Menit</span>
+                  <span class="meta-item difficulty-easy">Mudah</span>
+                </div>
+                <h3 class="card-title">Lupa Password &amp; Akun Perusahaan Terkunci</h3>
+                <p class="card-desc">Tidak dapat login ke email kantor, laptop, atau sistem internal akibat password salah.</p>
+                
+                <!-- Expandable Accordion Steps -->
+                <div class="accordion-item">
+                  <button class="accordion-trigger">
+                    <span>Langkah Penyelesaian Mandiri</span>
+                    <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="accordion-content">
+                    <ol class="steps-list">
+                      <li>Tunggu 15-30 menit jika akun terblokir otomatis akibat proteksi percobaan salah input.</li>
+                      <li>Gunakan portal <strong>Self-Service Password Reset (SSPR)</strong> resmi perusahaan jika aktif.</li>
+                      <li>Pastikan tombol <strong>Caps Lock</strong> pada keyboard tidak dalam kondisi aktif saat mengetik.</li>
+                      <li>Jika tetap gagal, persiapkan NIP/Nama karyawan untuk eskalasi ke tim Help Desk IT.</li>
+                    </ol>
+                  </div>
+                </div>
+
+                <div class="card-actions">
+                  <button class="btn-ask-ai-bubble" data-prompt="Akun email perusahaan saya terkunci akibat lupa password. Mohon instruksi atau bantuan eskalasi pembukaan kunci.">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Tanya AI Soal Masalah Ini
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- EMPTY SEARCH STATE -->
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="11"/><line x1="11" y1="14" x2="11.01" y2="14"/></svg>
+            </div>
+            <h3>Masalah Tidak Ditemukan</h3>
+            <p>Kami tidak menemukan panduan mandiri yang cocok dengan kata kunci tersebut.</p>
+            <div class="empty-actions">
+              <button id="reset-filter-btn" class="btn-secondary">Reset Pencarian &amp; Filter</button>
+              <button id="ask-ai-empty-btn" class="btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Tanyakan Langsung ke AI
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT IT & HELPDESK ESCALATION SECTION -->
+      <section id="contact-it" class="contact-section">
+        <div class="section-container">
+          <div class="contact-card">
+            <div class="contact-content">
+              <div class="contact-badge">Dukungan Tim IT</div>
+              <h2>Tidak Menemukan Solusi Mandiri?</h2>
+              <p>Tim IT Help Desk siap membantu Anda menyelesaikan masalah teknis yang lebih kompleks secara langsung.</p>
+              
+              <div class="contact-details">
+                <div class="contact-item">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <div>
+                    <strong>Ext. Help Desk</strong>
+                    <span>Ext. 4321 / 4322 (Jam Kerja)</span>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <div>
+                    <strong>Email Tiket IT</strong>
+                    <span>helpdesk@perusahaan.com</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="contact-actions">
+              <button id="open-ai-from-contact" class="btn-contact-ai">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Tanya AI Assistant 24/7
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer-bar">
+      <div class="footer-container">
+        <p>&copy; 2026 IT Department Help Desk Portal. Seluruh hak cipta dilindungi.</p>
+        <span class="footer-badge">Layanan 24/7 Terintegrasi</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- FLOATING AI CHAT BUBBLE WIDGET (CORNER)    -->
+  <!-- ========================================== -->
+  <div id="ai-bubble-widget" class="ai-bubble-widget">
+    <!-- Floating Trigger Button -->
+    <button id="ai-bubble-toggle" class="ai-bubble-toggle" title="Tanya AI Help Desk">
+      <div class="toggle-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-chat-open"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-chat-close hidden"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+      <span class="toggle-label">Tanya AI</span>
+      <span class="unread-dot"></span>
+    </button>
+
+    <!-- Floating Chat Window / Modal -->
+    <div id="ai-chat-window" class="ai-chat-window hidden">
+      <header class="chat-window-header">
+        <div class="header-bot-info">
+          <div class="bot-avatar">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+          </div>
+          <div>
+            <h3>IT Help Desk AI</h3>
+            <span class="bot-status">🟢 Online &amp; Siap Membantu</span>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <button id="clear-chat-btn" class="btn-icon-head" title="Bersihkan Chat">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          </button>
+          <button id="close-chat-window-btn" class="btn-icon-head" title="Tutup">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="chat-window-body">
+        <div id="chat-box" class="chat-messages-container">
+          <!-- Welcome Screen Inside Chat Bubble -->
+          <div id="welcome-screen" class="welcome-screen">
+            <div class="welcome-badge-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            </div>
+            <h4>Halo! Ada masalah IT?</h4>
+            <p>Saya asisten virtual siap membantu mencari solusi kendala teknis Anda.</p>
+
+            <div class="suggestions-list">
+              <button class="suggestion-chip" data-prompt="Bagaimana cara menghubungkan VPN kantor?">
+                <span>🌐 Setup VPN Kantor</span>
+              </button>
+              <button class="suggestion-chip" data-prompt="Komputer saya lemot dan sering hang, apa yang harus saya lakukan?">
+                <span>💻 PC Lemot &amp; Hang</span>
+              </button>
+              <button class="suggestion-chip" data-prompt="Bagaimana prosedur ganti password email perusahaan yang lupa?">
+                <span>🔑 Lupa Password</span>
+              </button>
+              <button class="suggestion-chip" data-prompt="Printer kantor tidak mau mencetak dokumen, bagaimana solusinya?">
+                <span>🖨️ Printer Offline</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="chat-window-footer">
+        <!-- Image Preview Bar (Shown when an image is attached) -->
+        <div id="image-preview-bar" class="image-preview-bar hidden">
+          <div class="preview-content">
+            <img id="preview-img" src="" alt="Preview Lampiran" />
+            <div class="preview-info">
+              <span id="preview-filename" class="preview-filename">screenshot.png</span>
+              <span id="preview-filesize" class="preview-filesize">0 KB</span>
+            </div>
+          </div>
+          <button type="button" id="remove-image-btn" class="btn-remove-preview" title="Hapus Gambar">&times;</button>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <input type="file" id="image-input" accept="image/*" class="hidden" />
+          <button type="button" id="btn-attach-image" class="btn-attach-image" title="Lampirkan Gambar/Screenshot (atau Paste Ctrl+V)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </button>
+          <input type="text" id="user-input" placeholder="Tulis kendala atau paste gambar (Ctrl+V)..." autocomplete="off" />
+          <button type="submit" class="btn-send-chat" title="Kirim">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
